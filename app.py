@@ -7,6 +7,7 @@ import subprocess
 import glob
 import time
 from urllib.parse import urlparse, parse_qs
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify, send_from_directory, render_template
 from flask_cors import CORS
 # Menggunakan import module langsung untuk menghindari konflik namespace
@@ -17,13 +18,16 @@ from ultralytics import YOLO
 import numpy as np
 import mediapipe as mp
 
+# Load environment variables dari .env file
+load_dotenv()
+
 app = Flask(__name__)
 CORS(app)
 
 # --- KONFIGURASI API KEY ---
-# GANTI TEKS DI BAWAH INI DENGAN API KEY GROQ ANDA
-# Dapatkan dari: https://console.groq.com/keys
-GROQ_API_KEY = "***REMOVED***"
+# Baca dari .env file - JANGAN hardcode di sini!
+# Dapatkan API key gratis dari: https://console.groq.com/keys
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 # Model Groq yang tersedia (fast dan free)
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 # Model fallback

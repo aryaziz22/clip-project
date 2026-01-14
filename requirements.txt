@@ -3,7 +3,9 @@ flask-cors
 yt-dlp
 opencv-python-headless
 groq
+python-dotenv
 youtube-transcript-api
 ultralytics
 pillow
 mediapipe
+numpy
