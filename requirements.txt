@@ -1,0 +1,9 @@
+flask
+flask-cors
+yt-dlp
+opencv-python-headless
+groq
+youtube-transcript-api
+ultralytics
+pillow
+mediapipe
